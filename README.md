@@ -93,6 +93,11 @@ npm test
 npm run services:down
 ```
 
+The tests run on the Node.js test runner (`node --test`) with
+`node:assert/strict`; `.nvmrc` selects Node.js 24. `npm test` fails
+below 72% line coverage. `npm run test-some --pattern='Autoincrement'`
+runs the tests whose names match, and `npm run coverage` writes
+`test/lcov.info`.
 Details and environment variables: [Run the tests locally](docs/how-to/run-the-tests-locally.md).
 CI workflow changes are delivered as patches in [.patches](.patches/README.md);
 apply them with `git am .patches/*.patch`.

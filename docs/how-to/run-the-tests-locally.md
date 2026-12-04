@@ -52,6 +52,7 @@ match `docker-compose.yml` and the CI service container.
 To use your own server, create the tables from
 `test/support/db/seed/schema.sql` and set the variables.
 
-The test files are `test/mysql.test.js` (runs the shared
-`@seneca/store-test` suites), `test/mysql.ext.test.js` and
+`npm test` runs `test/mysql.test.js` on the Node.js test runner
+(`node --test`). It runs the shared `@seneca/store-test` suites and the
+groups defined in `test/mysql.ext.test.js` and
 `test/mysql.autoincrement.test.js`.

@@ -1,6 +1,6 @@
 'use strict'
 
-const { expect } = require('@hapi/code')
+const Assert = require('node:assert/strict')
 const { make_it } = require('./support/helpers')
 
 function autoincrementTest (settings) {
@@ -22,21 +22,21 @@ function autoincrementTest (settings) {
           return done(err)
         }
 
-        expect(typeof inc1.id).to.equal('number')
+        Assert.equal(typeof inc1.id, 'number')
 
         return inc.load$({ id: inc1.id }, (err, inc2) => {
           if (err) {
             return done(err)
           }
 
-          expect(inc2).to.contain({
+          Assert.partialDeepStrictEqual(inc2, {
             id: inc1.id,
             p1: 'v1'
           })
 
-          expect(null == inc2).to.equal(false)
+          Assert.equal(null == inc2, false)
 
-          expect(inc2).to.contain({
+          Assert.partialDeepStrictEqual(inc2, {
             id: inc1.id,
             p1: 'v1'
           })
@@ -55,21 +55,21 @@ function autoincrementTest (settings) {
           return done(err)
         }
 
-        expect(typeof inc1.id).to.equal('number')
+        Assert.equal(typeof inc1.id, 'number')
 
         return inc.load$({ id: inc1.id }, (err, inc2) => {
           if (err) {
             return done(err)
           }
 
-          expect(inc2).to.contain({
+          Assert.partialDeepStrictEqual(inc2, {
             id: inc1.id,
             p1: 'v1'
           })
 
-          expect(null == inc2).to.equal(false)
+          Assert.equal(null == inc2, false)
 
-          expect(inc2).to.contain({
+          Assert.partialDeepStrictEqual(inc2, {
             id: inc1.id,
             p1: 'v1'
           })
@@ -94,21 +94,21 @@ function autoincrementTest (settings) {
               return done(err)
             }
 
-            expect(inc1.id).to.equal(new_id)
+            Assert.equal(inc1.id, new_id)
 
             return si.make('incremental').load$({ id: inc1.id }, (err, inc2) => {
               if (err) {
                 return done(err)
               }
 
-              expect(inc2).to.contain({
+              Assert.partialDeepStrictEqual(inc2, {
                 id: inc1.id,
                 p1: 'v1'
               })
 
-              expect(null == inc2).to.equal(false)
+              Assert.equal(null == inc2, false)
 
-              expect(inc2).to.contain({
+              Assert.partialDeepStrictEqual(inc2, {
                 id: inc1.id,
                 p1: 'v1'
               })
