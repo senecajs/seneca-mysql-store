@@ -25,6 +25,12 @@ not published; its changes, among them the move from the `mysql` to the
 * Tests use `@seneca/entity` 29 and `@seneca/store-test` 7, loaded by
   full name (B14), and no longer set the `default_plugins` option, which
   Seneca 4 does not read.
+* Tests run on the Node.js test runner (`node --test`) with
+  `node:assert/strict`. `@hapi/lab`, `@hapi/code` and `chai` are removed
+  from the development dependencies, with the `lint` script, which ran
+  lab's linter. The 102 tests are the same. `npm test` keeps the 72%
+  line coverage threshold. The repository has an `.nvmrc` that selects
+  Node.js 24.
 
 ## 1.2.0 2026/10/08 (not published)
 * Seneca 4 prerelease support (4.0.0-rc5 and 4.0.0): the store

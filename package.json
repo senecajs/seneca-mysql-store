@@ -24,10 +24,9 @@
     "Kamil Mech (https://github.com/kamil-mech)"
   ],
   "scripts": {
-    "test": "lab -P \"\\\\.test\" test -r console -v -m 3000 -t 72",
-    "test-some": "lab -P \"\\\\.test\" test -r console -v -g ",
-    "lint": "lab -dL",
-    "coverage": "lab -v -P test -L -t 80 -r html > docs/coverage.html",
+    "test": "node --test --test-timeout=11111 --experimental-test-coverage --test-coverage-include=mysql-store.js --test-coverage-include=\"lib/*.js\" --test-coverage-lines=72 test/mysql.test.js",
+    "test-some": "node --test --test-timeout=11111 --test-name-pattern=\"$npm_config_pattern\" test/mysql.test.js",
+    "coverage": "node --test --test-timeout=11111 --experimental-test-coverage --test-coverage-include=mysql-store.js --test-coverage-include=\"lib/*.js\" --test-coverage-lines=80 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=test/lcov.info test/mysql.test.js",
     "services:up": "docker compose up -d --wait",
     "services:down": "docker compose down -v"
   },
@@ -62,12 +61,9 @@
     "mysql-store.js"
   ],
   "devDependencies": {
-    "@hapi/code": "^9.0.3",
-    "@hapi/lab": "^26.0.1",
     "@seneca/entity": "^29.0.0",
     "@seneca/store-test": "^7.0.0",
     "async": "3.2.0",
-    "chai": "3.5.0",
     "seneca": "^4.0.0"
   },
   "peerDependencies": {

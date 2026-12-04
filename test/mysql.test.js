@@ -5,14 +5,13 @@
  * execute script/schema.sql to create
  */
 
+const NodeTest = require('node:test')
 const Seneca = require('seneca')
 const Shared = require('@seneca/store-test')
 const Extra = require('./mysql.ext.test.js')
 const Autoincrement = require('./mysql.autoincrement.test.js')
 
-const Lab = require('@hapi/lab')
-const lab = exports.lab = Lab.script()
-const { describe, before, after } = lab
+const { describe, before, after } = NodeTest
 
 const DbConfig = require('./support/db/config')
 
@@ -28,32 +27,32 @@ describe('MySQL suite tests ', function () {
 
   Shared.basictest({
     seneca: si,
-    script: lab
+    script: NodeTest
   })
 
   Shared.sorttest({
     seneca: si,
-    script: lab
+    script: NodeTest
   })
 
   Shared.limitstest({
     seneca: si,
-    script: lab
+    script: NodeTest
   })
 
   Shared.sqltest({
     seneca: si,
-    script: lab
+    script: NodeTest
   })
 
   Shared.upserttest({
     seneca: si,
-    script: lab
+    script: NodeTest
   })
 
   Extra.extendTest({
     seneca: si,
-    script: lab
+    script: NodeTest
   })
 })
 
@@ -76,7 +75,7 @@ describe('MySQL autoincrement tests ', function () {
 
   Autoincrement.autoincrementTest({
     seneca: si2,
-    script: lab
+    script: NodeTest
   })
 })
 
