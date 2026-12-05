@@ -1,4 +1,5 @@
 {
+  "bool": true,
   "minwait": 16,
   "maxwait": 65336,
   "query_log_level": "debug",

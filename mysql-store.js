@@ -29,7 +29,12 @@ function mysql_store (options) {
       port: conf.port || 3306
     }
 
-    const conn_opts = conf.conn || default_conn_opts
+    const conn_opts = { ...(conf.conn || default_conn_opts) }
+
+    // A typeCast of the caller's own is used as is.
+    if (false !== conf.bool && null == conn_opts.typeCast) {
+      conn_opts.typeCast = intern.cast_bool
+    }
 
     internals.connectionPool = MySQL.createPool(conn_opts)
     internals.spec = spec
