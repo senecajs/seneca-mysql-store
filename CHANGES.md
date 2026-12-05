@@ -18,6 +18,13 @@ not published; its changes, among them the move from the `mysql` to the
   removed.
 * `seneca.util.deep` replaces `seneca.util.deepextend`, which Seneca 4
   deprecates (D2); they are the same function.
+* A `BOOLEAN` column, which MySQL keeps as `TINYINT(1)`, loads as `true`
+  or `false` when it holds `1` or `0`, so a saved boolean loads as one.
+  Before, it loaded as the number `1` or `0`. Other values in a
+  `TINYINT(1)` column stay numbers. The new option `bool` (default
+  `true`) sets this; `bool: false` keeps the numbers. A `typeCast` given
+  in `conn` is used instead. The shared store tests of
+  `@seneca/store-test` 7.0.0 check value types strictly and found this.
 * Generated ids come from `crypto.randomUUID()`, still a random UUID v4.
   Removed the runtime dependencies `uuid` 3.4.0 (deprecated) and
   `eraro` 0.4.1 (unused).
